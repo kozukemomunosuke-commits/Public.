@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>WebTech | Tecnologia e Soluções Digitais</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080d18;
+  --panel: #101a2b;
+  --panel2: #142139;
+  --border: #24344d;
+  --blue: #527dff;
+  --cyan: #36c5e8;
+  --green: #20c997;
+  --text: #f4f7ff;
+  --muted: #91a1ba;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button, input, select, textarea { font: inherit; }
+
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: #0b1321;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: var(--blue); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  color: var(--muted);
+}
+
+.nav a:hover { color: white; }
+
+.header-btn {
+  background: var(--blue);
+  padding: 11px 17px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+}
+
+.container {
+  width: min(1250px, 92%);
+  margin: auto;
+}
+
+.hero {
+  padding: 75px 0 45px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #172b51 0%, transparent 60%);
+}
+
+.hero-content { max-width: 750px; }
+
+.tag {
+  color: #8eb0ff;
+  background: #142747;
+  border: 1px solid #294b7e;
+  padding: 9px 15px;
+  border-radius: 30px;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  margin: 23px 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #5c8bff, #47d1ec);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 620px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.btn {
+  border: 0;
+  padding: 14px 21px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.primary { background: var(--blue); color: white; }
+.secondary { background: #17243a; border: 1px solid var(--border); color: white; }
+
+.section { padding: 38px 0; }
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 7px;
+  letter-spacing: -.5px;
+}
+
+.section-sub {
+  color: var(--muted);
+  margin-bottom: 23px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric-value {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 15px 0 9px;
+  letter-spacing: -1px;
+}
+
+.metric-foot {
+  color: #8293ac;
+  font-size: 11px;
+}
+
+.positive { color: var(--green); }
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 16px;
+}
+
+.chart-card { min-height: 330px; }
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.chart-header h3 { font-size: 15px; }
+
+select {
+  background: #17243a;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px;
+  outline: none;
+}
+
+.chart-wrap {
+  height: 230px;
+  position: relative;
+  width: 100%;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.chart-note {
+  color: #71829b;
+  font-size: 10px;
+  margin-top: 13px;
+  line-height: 1.5;
+}
+
+.activity { display: grid; gap: 17px; }
+
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-row:last-child { border: 0; padding: 0; }
+
+.activity-name { font-size: 12px; font-weight: 600; }
+.activity-desc { color: var(--muted); font-size: 10px; margin-top: 5px; }
+
+.price {
+  color: var(--green);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.service {
+  background: linear-gradient(145deg, #121e32, #0e1727);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.service:hover {
+  border-color: #557bda;
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  width: 44px;
+  height: 44px;
+  background: #1c3155;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 22px;
+  margin-bottom: 19px;
+}
+
+.service h3 { font-size: 16px; margin-bottom: 10px; }
+
+.service p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  min-height: 65px;
+}
+
+.service-price {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+.service-price small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.service button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th, td {
+  padding: 17px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+  background: #142139;
+}
+
+td { color: #d9e3f3; }
+
+td:last-child {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.calc-list { display: grid; gap: 12px; }
+
+.calc-item {
+  background: #15233a;
+  padding: 15px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.calc-item label { flex: 1; cursor: pointer; }
+
+.calc-item input { accent-color: var(--blue); }
+
+.calc-item small { color: var(--muted); }
+
+.total-box {
+  background: linear-gradient(145deg, #162c50, #111b30);
+  border: 1px solid #31538a;
+  padding: 30px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.total-label { color: #a4b5d0; font-size: 12px; }
+
+.total {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 18px 0;
+}
+
+.total-box p {
+  color: #96a7c1;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact-info, .form-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 13px;
+}
+
+.contact-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.contact-number {
+  background: #162944;
+  padding: 17px;
+  border-radius: 9px;
+  margin: 20px 0;
+  font-weight: 700;
+}
+
+form { display: grid; gap: 12px; }
+
+form label {
+  color: #bdcbe0;
+  font-size: 12px;
+}
+
+form input, form textarea {
+  width: 100%;
+  background: #0b1423;
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+}
+
+form input:focus, form textarea:focus {
+  border-color: var(--blue);
+}
+
+textarea { min-height: 110px; resize: vertical; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 5%;
+  text-align: center;
+  color: #74849d;
+  line-height: 2;
+  font-size: 11px;
+}
+
+.disclaimer {
+  background: #111b2c;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+@media(max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .services { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+  header { padding: 0 4%; }
+  .nav { display: none; }
+  .header-btn { font-size: 11px; }
+  .dashboard, .calculator, .contact-grid { grid-template-columns: 1fr; }
+  .services { grid-template-columns: 1fr; }
+  .grid { gap: 10px; }
+  .card { padding: 16px; }
+  .metric-value { font-size: 21px; }
+  .hero { padding-top: 55px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#inicio" class="logo">Web<span>Tech.</span></a>
+
+  <nav class="nav">
+    <a href="#inicio">Início</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#orcamento">Orçamento</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <a class="header-btn" href="#contato">Fale conosco ↗</a>
+</header>
+
+<!-- APRESENTAÇÃO -->
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+      <span class="tag">◆ TECNOLOGIA • INOVAÇÃO • RESULTADOS</span>
+
+      <h1>
+        Construindo o futuro
+        com <span class="gradient">tecnologia.</span>
+      </h1>
+
+      <p>
+        A WebTech oferece soluções digitais para empresas,
+        empreendedores e profissionais que desejam modernizar
+        seus negócios, automatizar processos e crescer no
+        ambiente digital.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#servicos" class="btn primary">Explorar serviços →</a>
+        <a href="#contato" class="btn secondary">Solicitar atendimento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDICADORES -->
+
+<section class="section" id="dashboard">
+<div class="container">
+
+  <h2 class="section-title">Visão geral</h2>
+  <p class="section-sub">
+    Painel demonstrativo de indicadores comerciais da WebTech.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="metric-label">Serviços disponíveis</div>
+      <div class="metric-value">07</div>
+      <div class="metric-foot">Soluções digitais</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Orçamento inicial</div>
+      <div class="metric-value">R$ 45</div>
+      <div class="metric-foot">Serviço de hospedagem</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Atendimento</div>
+      <div class="metric-value">Online</div>
+      <div class="metric-foot positive">● Contato pelo WhatsApp</div>
+    </div>
+
+    <div class="card">
+      <div class="metric-label">Área de atuação</div>
+      <div class="metric-value">Digital</div>
+      <div class="metric-foot">Tecnologia e desenvolvimento</div>
+    </div>
+
+  </div>
+
+  <div class="dashboard" style="margin-top:18px">
+
+    <div class="card chart-card">
+      <div class="chart-header">
+        <h3>Projeção de faturamento</h3>
+        <select id="periodo">
+          <option value="6">6 meses</option>
+          <option value="12">12 meses</option>
+        </select>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="revenueChart"></canvas>
+      </div>
+
+      <div class="chart-legend">
+        <span><i class="dot" style="background:#527dff"></i>Receita ilustrativa</span>
+      </div>
+
+      <div class="chart-note">
+        Dados fictícios para demonstrar a interface. Não representam
+        faturamento real, clientes ou resultados da WebTech.
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-header">
+        <h3>Distribuição de serviços</h3>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="serviceChart"></canvas>
+      </div>
+
+      <div class="chart-note">
+        Distribuição ilustrativa de categorias, não baseada em vendas reais.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+<!-- SERVIÇOS -->
+
+<section class="section" id="servicos">
+<div class="container">
+
+  <h2 class="section-title">Nossos serviços</h2>
+  <p class="section-sub">
+    Soluções tecnológicas com valores iniciais de referência.
+  </p>
+
+  <div class="services">
+
+    <div class="service">
+      <div class="service-icon">🌐</div>
+      <h3>Criação de sites</h3>
+      <p>Sites profissionais, responsivos e personalizados para sua empresa.</p>
+      <div class="service-price">R$ 650 <small>/ inicial</small></div>
+      <button class="btn primary" onclick="addService('site')">Solicitar serviço</button>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">🖥️</div>
+      <h3>Sistemas web</h3>
+      <p>Desenvolvimento de sistemas de gestão e plataformas digitais.</p>
+      <div class="service-price">R$ 1.500 <small>/ inicial</small></div>
+      <button class="btn primary" onclick="addService('sistema')">Solicitar serviço</button>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">🛒</div>
+      <h3>Lojas virtuais</h3>
+      <p>Plataformas de vendas, produtos, carrinho e gestão comercial.</p>
+      <div class="service-price">R$ 2.500 <small>/ inicial</small></div>
+      <button class="btn primary" onclick="addService('loja')">Solicitar serviço</button>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">☁️</div>
+      <h3>Hospedagem</h3>
+      <p>Hospedagem de projetos e sites com configuração técnica.</p>
+      <div class="service-price">R$ 45 <small>/ mês</small></div>
+      <button class="btn primary" onclick="addService('hospedagem')">Solicitar serviço</button>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">⚙️</div>
+      <h3>Automação</h3>
+      <p>Automatização de tarefas e processos empresariais.</p>
+      <div class="service-price">R$ 900 <small>/ inicial</small></div>
+      <button class="btn primary" onclick="addService('automacao')">Solicitar serviço</button>
+    </div>
+
+    <div class="service">
+      <div class="service-icon">🔧</div>
+      <h3>Manutenção</h3>
+      <p>Atualização, suporte técnico e manutenção de websites.</p>
+      <div class="service-price">R$ 180 <small>/ mês</small></div>
+      <button class="btn primary" onclick="addService('manutencao')">Solicitar serviço</button>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- TABELA DE PREÇOS -->
+
+<section class="section">
+<div class="container">
+
+  <h2 class="section-title">Tabela de cotações</h2>
+  <p class="section-sub">
+    Referência comercial dos serviços e valores iniciais.
+  </p>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Serviço</th>
+          <th>Modalidade</th>
+          <th>Prazo estimado</th>
+          <th>Valor inicial</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Site profissional</td>
+          <td>Projeto</td>
+          <td>5–10 dias</td>
+          <td>R$ 650</td>
+        </tr>
+        <tr>
+          <td>Sistema web</td>
+          <td>Projeto</td>
+          <td>Sob consulta</td>
+          <td>R$ 1.500</td>
+        </tr>
+        <tr>
+          <td>Loja virtual</td>
+          <td>Projeto</td>
+          <td>Sob consulta</td>
+          <td>R$ 2.500</td>
+        </tr>
+        <tr>
+          <td>Hospedagem</td>
+          <td>Mensal</td>
+          <td>Conforme plano</td>
+          <td>R$ 45</td>
+        </tr>
+        <tr>
+          <td>Automação</td>
+          <td>Projeto</td>
+          <td>Sob consulta</td>
+          <td>R$ 900</td>
+        </tr>
+        <tr>
+          <td>Manutenção</td>
+          <td>Mensal</td>
+          <td>Contínuo</td>
+          <td>R$ 180</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="disclaimer">
+    Os valores são sugestões iniciais de referência para personalização.
+    O preço definitivo depende do escopo, funcionalidades, complexidade,
+    prazo, infraestrutura e condições do projeto. Não constituem
+    proposta comercial vinculativa.
+  </div>
+
+</div>
+</section>
+
+<!-- CALCULADORA -->
+
+<section class="section" id="orcamento">
+<div class="container">
+
+  <h2 class="section-title">Calculadora de orçamento</h2>
+  <p class="section-sub">
+    Selecione os serviços desejados para calcular uma estimativa.
+  </p>
+
+  <div class="calculator">
+
+    <div class="card">
+      <h3 style="margin-bottom:20px">Escolha seus serviços</h3>
+
+      <div class="calc-list">
+
+        <div class="calc-item">
+          <input type="checkbox" id="site" value="650">
+          <label for="site">Site profissional</label>
+          <small>R$ 650</small>
+        </div>
+
+        <div class="calc-item">
+          <input type="checkbox" id="sistema" value="1500">
+          <label for="sistema">Sistema web</label>
+          <small>R$ 1.500</small>
+        </div>
+
+        <div class="calc-item">
+          <input type="checkbox" id="loja" value="2500">
+          <label for="loja">Loja virtual</label>
+          <small>R$ 2.500</small>
+        </div>
+
+        <div class="calc-item">
+          <input type="checkbox" id="hospedagem" value="45">
+          <label for="hospedagem">Hospedagem mensal</label>
+          <small>R$ 45</small>
+        </div>
+
+        <div class="calc-item">
+          <input type="checkbox" id="automacao" value="900">
+          <label for="automacao">Automação</label>
+          <small>R$ 900</small>
+        </div>
+
+        <div class="calc-item">
+          <input type="checkbox" id="manutencao" value="180">
+          <label for="manutencao">Manutenção mensal</label>
+          <small>R$ 180</small>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="total-box">
+      <div class="total-label">Estimativa do orçamento</div>
+      <div class="total" id="total">R$ 0,00</div>
+
+      <p>
+        O valor é calculado com base nos serviços selecionados.
+        A proposta definitiva será confirmada após avaliação do projeto.
+      </p>
+
+      <button class="btn primary" onclick="sendBudget()">
+        Solicitar orçamento pelo WhatsApp →
+      </button>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CONTATO -->
+
+<section class="section" id="contato">
+<div class="container">
+
+  <h2 class="section-title">Entre em contato</h2>
+  <p class="section-sub">
+    Vamos transformar sua ideia em um projeto digital.
+  </p>
+
+  <div class="contact-grid">
+
+    <div class="contact-info">
+      <h2>WebTech.</h2>
+      <p>
+        Estamos disponíveis para conversar sobre desenvolvimento,
+        tecnologia, sistemas, projetos e soluções digitais.
+      </p>
+
+      <div class="contact-number">
+        📱 WhatsApp: +55 (41) 98860-0383
+      </div>
+
+      <a class="btn primary"
+         style="width:100%;text-align:center"
+         target="_blank"
+         href="https://wa.me/5541988600383">
+        Abrir WhatsApp ↗
+      </a>
+    </div>
+
+    <div class="form-card">
+      <h3 style="margin-bottom:18px">Envie uma mensagem</h3>
+
+      <form id="contactForm">
+
+        <label>Nome completo</label>
+        <input id="nome" required placeholder="Seu nome">
+
+        <label>E-mail</label>
+        <input id="email" type="email" required placeholder="seu@email.com">
+
+        <label>Assunto</label>
+        <input id="assunto" required placeholder="Como podemos ajudar?">
+
+        <label>Mensagem</label>
+        <textarea id="mensagem" required placeholder="Descreva seu projeto..."></textarea>
+
+        <button class="btn primary" type="submit">
+          Enviar pelo WhatsApp →
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="logo">Web<span>Tech.</span></div>
+  <p>Inovação, tecnologia e soluções digitais.</p>
+  <p>© 2026 WebTech. Todos os direitos reservados.</p>
+  <p>Atendimento: (41) 98860-0383</p>
+</footer>
+
+<script>
+
+// FORMATAÇÃO DE VALORES
+const dinheiro = valor =>
+  valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+// CALCULADORA
+const checks = document.querySelectorAll(".calc-list input");
+
+function calculate() {
+  let total = 0;
+
+  checks.forEach(item => {
+    if (item.checked) total += Number(item.value);
+  });
+
+  document.getElementById("total").textContent = dinheiro(total);
+  return total;
+}
+
+checks.forEach(item => item.addEventListener("change", calculate));
+
+// BOTÕES DOS SERVIÇOS
+function addService(id) {
+  const checkbox = document.getElementById(id);
+
+  if (checkbox) {
+    checkbox.checked = true;
+    calculate();
+    document.getElementById("orcamento").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+}
+
+// ENVIAR ORÇAMENTO
+function sendBudget() {
+  let selecionados = [];
+
+  checks.forEach(item => {
+    if (item.checked) {
+      selecionados.push(
+        item.nextElementSibling.textContent
+      );
+    }
+  });
+
+  if (!selecionados.length) {
+    alert("Selecione pelo menos um serviço.");
+    return;
+  }
+
+  const total = calculate();
+
+  const mensagem =
+    "Olá! Gostaria de solicitar um orçamento para a WebTech.%0A%0A" +
+    "Serviços selecionados: " +
+    encodeURIComponent(selecionados.join(", ")) +
+    "%0AEstimativa: " + encodeURIComponent(dinheiro(total)) +
+    "%0A%0AGostaria de receber uma proposta detalhada.";
+
+  window.open(
+    "https://wa.me/5541988600383?text=" + mensagem,
+    "_blank"
+  );
+}
+
+// FORMULÁRIO DE CONTATO
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const assunto = document.getElementById("assunto").value.trim();
+  const mensagem = document.getElementById("mensagem").value.trim();
+
+  const texto =
+    "Olá, WebTech!%0A%0A" +
+    "*Nome:* " + encodeURIComponent(nome) +
+    "%0A*E-mail:* " + encodeURIComponent(email) +
+    "%0A*Assunto:* " + encodeURIComponent(assunto) +
+    "%0A*Mensagem:* " + encodeURIComponent(mensagem);
+
+  window.open(
+    "https://wa.me/5541988600383?text=" + texto,
+    "_blank"
+  );
+});
+
+// GRÁFICO DE RECEITA DEMONSTRATIVA
+const canvas = document.getElementById("revenueChart");
+const ctx = canvas.getContext("2d");
+
+const dados = {
+  6: [1800, 2400, 2100, 3500, 4200, 5100],
+  12: [900, 1300, 1800, 1600, 2400, 2800,
+       3100, 3500, 3900, 4200, 4800, 5500]
+};
+
+function drawRevenue() {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const values = dados[document.getElementById("periodo").value];
+
+  const pad = { left: 48, right: 12, top: 15, bottom: 30 };
+  const w = width - pad.left - pad.right;
+  const h = height - pad.top - pad.bottom;
+
+  const max = Math.max(...values) * 1.2;
+
+  ctx.clearRect(0, 0, width, height);
+
+  ctx.font = "10px Inter";
+  ctx.fillStyle = "#8595af";
+
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.top + h * i / 4;
+
+    ctx.strokeStyle = "#26344a";
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+
+    ctx.fillText(
+      "R$" + Math.round(max * (4-i) / 4),
+      2, y + 3
+    );
+  }
+
+  const points = values.map((v, i) => ({
+    x: pad.left + w * i / (values.length - 1),
+    y: pad.top + h - (v / max) * h
+  }));
+
+  const gradient = ctx.createLinearGradient(0, pad.top, 0, height);
+  gradient.addColorStop(0, "rgba(82,125,255,.35)");
+  gradient.addColorStop(1, "rgba(82,125,255,0)");
+
+  ctx.beginPath();
+  points.forEach((p, i) => {
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+
+  ctx.lineTo(points[points.length-1].x, pad.top+h);
+  ctx.lineTo(points[0].x, pad.top+h);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  ctx.beginPath();
+  points.forEach((p, i) => {
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  });
+
+  ctx.strokeStyle = "#628aff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  points.forEach((p, i) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = "#63aaff";
+    ctx.fill();
+
+    ctx.fillStyle = "#899bb6";
+    ctx.textAlign = "center";
+    ctx.fillText("M" + (i+1), p.x, height - 8);
+  });
+}
+
+document.getElementById("periodo").addEventListener("change", drawRevenue);
+
+// GRÁFICO DE CATEGORIAS
+function drawServices() {
+  const c = document.getElementById("serviceChart");
+  const g = c.getContext("2d");
+
+  const ratio = window.devicePixelRatio || 1;
+  const w = c.clientWidth;
+  const h = c.clientHeight;
+
+  c.width = w * ratio;
+  c.height = h * ratio;
+  g.setTransform(ratio,0,0,ratio,0,0);
+
+  g.clearRect(0,0,w,h);
+
+  const values = [35,25,20,12,8];
+  const labels = ["Sites","Sistemas","Lojas","Automação","Outros"];
+  const colors = ["#527dff","#36c5e8","#20c997","#a27cff","#f0b75c"];
+
+  let start = -Math.PI/2;
+  const total = values.reduce((a,b)=>a+b,0);
+  const x = w/2;
+  const y = h/2;
+  const radius = Math.min(w,h)*.37;
+
+  values.forEach((value,i)=>{
+    const angle = value/total*Math.PI*2;
+
+    g.beginPath();
+    g.arc(x,y,radius,start,start+angle);
+    g.strokeStyle = colors[i];
+    g.lineWidth = 23;
+    g.stroke();
+
+    start += angle;
+  });
+
+  g.textAlign = "center";
+  g.fillStyle = "#ffffff";
+  g.font = "bold 20px Inter";
+  g.fillText("100%",x,y+5);
+
+  const legendY = h-7;
+  const legendStart = Math.max(10, (w-260)/2);
+
+  labels.forEach((label,i)=>{
+    const lx = legendStart + (i%3)*90;
+    const ly = legendY - (i<3 ? 19 : 0);
+
+    g.fillStyle = colors[i];
+    g.fillRect(lx,ly-7,7,7);
+
+    g.fillStyle = "#91a1ba";
+    g.font = "9px Inter";
+    g.textAlign = "left";
+    g.fillText(label,lx+11,ly);
+  });
+}
+
+function renderCharts() {
+  drawRevenue();
+  drawServices();
+}
+
+window.addEventListener("resize", renderCharts);
+renderCharts();
+
+</script>
+
+</body>
+</html>
